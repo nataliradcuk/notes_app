@@ -8,7 +8,6 @@ class FirestoreService {
     return _firestore.collection('global_notes');
   }
 
-  // Створення нотатки (Create) - повертає ID створеного документа
   Future<String> createNote(String title, String content, String? imageUrl) async {
     final docRef = await _getNotesCollection().add({
       'title': title,
@@ -21,7 +20,6 @@ class FirestoreService {
     return docRef.id;
   }
 
-  // Читання нотаток (Read)
   Stream<List<Note>> getNotes() {
     return _getNotesCollection()
         .orderBy('createdAt', descending: true)
@@ -33,7 +31,6 @@ class FirestoreService {
     });
   }
 
-  // Оновлення нотатки (Update)
   Future<void> updateNote(String noteId, String title, String content, String? imageUrl) async {
     await _getNotesCollection().doc(noteId).update({
       'title': title,
@@ -43,7 +40,6 @@ class FirestoreService {
     });
   }
 
-  // Видалення нотатки (Delete)
   Future<void> deleteNote(String noteId) async {
     await _getNotesCollection().doc(noteId).delete();
   }

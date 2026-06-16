@@ -38,7 +38,6 @@ class _NotesScreenState extends State<NotesScreen> {
         return StatefulBuilder(
           builder: (BuildContext context, StateSetter setDialogState) {
             
-            // Функція вибору зображення та валідації розміру
             Future<void> pickImage() async {
               final ImagePicker picker = ImagePicker();
               final XFile? image = await picker.pickImage(
@@ -48,7 +47,6 @@ class _NotesScreenState extends State<NotesScreen> {
 
               if (image == null) return;
 
-              // Перевірка розміру файлу (Максимум 5MB)
               final int fileSize = await image.length();
               const int maxSize = 5 * 1024 * 1024;
 
@@ -79,7 +77,6 @@ class _NotesScreenState extends State<NotesScreen> {
               }
             }
 
-            // Логіка видалення прикріпленого медіафайлу
             Future<void> removeImage() async {
               if (tempImageUrl != null) {
                 await _storageService.deleteNoteImage(tempImageUrl!);
@@ -140,7 +137,6 @@ class _NotesScreenState extends State<NotesScreen> {
                     const Text('Attachment:', style: TextStyle(fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
 
-                    // Відображення зображення без зайвих декорацій
                     if (tempImageUrl != null)
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),
@@ -172,7 +168,6 @@ class _NotesScreenState extends State<NotesScreen> {
 
                     const SizedBox(height: 10),
 
-                    // Прогрес-бар
                     if (isUploading) ...[
                       LinearProgressIndicator(value: uploadProgress, backgroundColor: Colors.grey[200]),
                       const SizedBox(height: 4),

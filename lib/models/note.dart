@@ -27,7 +27,7 @@ class Note {
       createdAt: (json['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       updatedAt: (json['updatedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       userId: json['userId'] as String? ?? '',
-      imageUrl: json['imageUrl'] as String?, // Отримання URL
+      imageUrl: json['imageUrl'] as String?, 
     );
   }
 
@@ -38,7 +38,7 @@ class Note {
       'createdAt': Timestamp.fromDate(createdAt),
       'updatedAt': FieldValue.serverTimestamp(),
       'userId': userId,
-      'imageUrl': imageUrl, // Збереження URL
+      'imageUrl': imageUrl, 
     };
   }
 }
