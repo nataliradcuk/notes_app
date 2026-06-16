@@ -7,6 +7,7 @@ class Note {
   final DateTime createdAt;
   final DateTime updatedAt;
   final String userId;
+  final String? imageUrl; 
 
   Note({
     required this.id,
@@ -15,6 +16,7 @@ class Note {
     required this.createdAt,
     required this.updatedAt,
     required this.userId,
+    this.imageUrl,
   });
 
   factory Note.fromJson(Map<String, dynamic> json, String id) {
@@ -25,6 +27,7 @@ class Note {
       createdAt: (json['createdAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       updatedAt: (json['updatedAt'] as Timestamp?)?.toDate() ?? DateTime.now(),
       userId: json['userId'] as String? ?? '',
+      imageUrl: json['imageUrl'] as String?, // Отримання URL
     );
   }
 
@@ -33,8 +36,9 @@ class Note {
       'title': title,
       'content': content,
       'createdAt': Timestamp.fromDate(createdAt),
-      'updatedAt': FieldValue.serverTimestamp(), /
+      'updatedAt': FieldValue.serverTimestamp(),
       'userId': userId,
+      'imageUrl': imageUrl, // Збереження URL
     };
   }
 }
